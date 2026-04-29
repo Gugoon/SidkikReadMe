@@ -163,19 +163,6 @@ SidKik/
 
 ---
 
-## 빌드 및 실행
-
-1. 저장소를 클론합니다.
-   ```bash
-   git clone https://github.com/anthropics/SidKik.git
-   ```
-2. Xcode에서 프로젝트를 엽니다.
-3. 원하는 플랫폼 타겟(`SidKik_Mac`, `SidKik_iOS`, `SidKik Watch App`)을 선택합니다.
-4. `Cmd + R`로 빌드 및 실행합니다.
-5. AI 기능을 사용하려면 앱 내 설정에서 API 키를 입력합니다.
-
----
-
 ## Deep Link
 
 `sidkik://` URL 스킴을 통해 외부에서 앱 내 특정 화면으로 바로 이동할 수 있습니다.
@@ -190,13 +177,3 @@ SidKik/
 | `sidkik://intelligence` | Apple Intelligence |
 
 ---
-
-## 라이선스
-
-이 프로젝트는 개인 프로젝트입니다. 무단 복제 및 상업적 사용을 금지합니다.
-
----
-
-<p align="center">
-  <sub>Made by <b>Derek (구보성)</b></sub>
-</p>
