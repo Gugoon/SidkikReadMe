@@ -7,7 +7,7 @@
 
 # SidKik
 
-> **AI 기반 올인원 생산성 도구** — Google Gemini · OpenAI GPT · Anthropic Claude · Apple Intelligence를 하나의 네이티브 앱에서
+> **AI 기반 올인원 생산성 도구** — Google Gemini · OpenAI GPT · Anthropic Claude · Local Ollama · Apple Intelligence를 하나의 네이티브 앱에서
 
 SidKik은 멀티 AI 채팅, BLE 통신, WebRTC 음성, 내장 터미널, 메모 등 개발자에게 필요한 도구들을 하나로 통합한 Apple 네이티브 앱입니다.
 
@@ -35,6 +35,7 @@ SidKik은 멀티 AI 채팅, BLE 통신, WebRTC 음성, 내장 터미널, 메모 
 | **Google Gemini** | gemini-3-flash, gemini-2.5-flash, gemini-3.1-pro 등 최신 모델 |
 | **OpenAI GPT** | GPT-5.4, GPT-4.1, GPT-4o 등 |
 | **Anthropic Claude** | Claude 메시지 API 및 스트리밍 지원 |
+| **Local Ollama** | 로컬 Ollama 서버 연동으로 온프레미스 모델 대화 및 문서 분석 (macOS) |
 | **이미지 생성 & 편집** | Gemini 이미지 모델을 활용한 대화형 이미지 작업 |
 | **파일 업로드 분석** | 오디오·문서 파일을 Gemini에 업로드하여 AI 분석 |
 | **Google 검색 연동** | 실시간 웹 검색 결과를 대화에 반영 |
@@ -73,6 +74,7 @@ SidKik은 멀티 AI 채팅, BLE 통신, WebRTC 음성, 내장 터미널, 메모 
 - **버스 위젯** — 즐겨찾기 정류장(최대 3개)의 실시간 도착정보를 홈 화면 위젯으로 확인 (iOS)
 - **약국 검색** — 근처 약국 검색, 영업시간 확인, 전화 연결 (macOS · iOS)
 - **주소 검색** — juso.go.kr 도로명주소 검색으로 위치 이동 (macOS)
+- **지하철 환승 안내** — 수도권 지하철 노선도 기반 오프라인 경로·환승 안내 (macOS · iOS)
 
 ### 유틸리티
 
@@ -94,7 +96,7 @@ SidKik은 멀티 AI 채팅, BLE 통신, WebRTC 음성, 내장 터미널, 메모 
 |------|------|
 | **UI** | SwiftUI |
 | **데이터** | SwiftData · CloudKit (iCloud 동기화) |
-| **AI** | Google Gemini API · OpenAI GPT API · Anthropic Claude API · Apple FoundationModels |
+| **AI** | Google Gemini API · OpenAI GPT API · Anthropic Claude API · Ollama (Local) · Apple FoundationModels |
 | **네트워크** | URLSession 기반 커스텀 네트워크 모듈 |
 | **마크다운** | MarkdownUI |
 | **통신** | CoreBluetooth · WebRTC · CoreNFC |
@@ -114,6 +116,7 @@ SidKik/
 │   ├── GoogleGenerativeAI/             #   Gemini API 클라이언트
 │   ├── SwiftOpenAI/                    #   OpenAI API 클라이언트
 │   ├── SwiftClaude/                    #   Anthropic Claude API 클라이언트
+│   ├── SwiftOllama/                    #   로컬 Ollama API 클라이언트
 │   ├── DerekNetworkModule/             #   네트워크 레이어
 │   ├── Bluetooth/                      #   CoreBluetooth 매니저
 │   ├── Common/                         #   상수 · API 키 · UserDefault
@@ -125,7 +128,7 @@ SidKik/
 │
 ├── SidKik_Mac/                         # macOS 앱
 │   ├── View/
-│   │   ├── AIChatView/                 #   트리플 패널 AI 채팅 (Gemini·GPT·Claude)
+│   │   ├── AIChatView/                 #   멀티 패널 AI 채팅 (Gemini·GPT·Claude·Ollama)
 │   │   ├── BluetoothView/              #   BLE 스캔 & 광고
 │   │   ├── OtherView/                  #   메모 · JSON 변환 · 캘린더 · 날씨 · 설정
 │   │   ├── WebView/                    #   내장 웹 브라우저
@@ -163,6 +166,19 @@ SidKik/
 
 ---
 
+## 빌드 및 실행
+
+1. 저장소를 클론합니다.
+   ```bash
+   git clone https://github.com/anthropics/SidKik.git
+   ```
+2. Xcode에서 프로젝트를 엽니다.
+3. 원하는 플랫폼 타겟(`SidKik_Mac`, `SidKik_iOS`, `SidKik Watch App`)을 선택합니다.
+4. `Cmd + R`로 빌드 및 실행합니다.
+5. AI 기능을 사용하려면 앱 내 설정에서 API 키를 입력합니다.
+
+---
+
 ## Deep Link
 
 `sidkik://` URL 스킴을 통해 외부에서 앱 내 특정 화면으로 바로 이동할 수 있습니다.
@@ -177,3 +193,13 @@ SidKik/
 | `sidkik://intelligence` | Apple Intelligence |
 
 ---
+
+## 라이선스
+
+이 프로젝트는 개인 프로젝트입니다. 무단 복제 및 상업적 사용을 금지합니다.
+
+---
+
+<p align="center">
+  <sub>Made by <b>Derek (구보성)</b></sub>
+</p>
