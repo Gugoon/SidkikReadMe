@@ -36,6 +36,7 @@ SidKik은 멀티 AI 채팅, BLE 통신, WebRTC 음성, 내장 터미널, 메모 
 | **OpenAI GPT** | GPT-5.4, GPT-4.1, GPT-4o 등 |
 | **Anthropic Claude** | Claude 메시지 API 및 스트리밍 지원 |
 | **Local Ollama** | 로컬 Ollama 서버 연동으로 온프레미스 모델 대화 및 문서 분석 (macOS) |
+| **프롬프트 모드** | 코드 · 일반 · 창작 · 분석 · 언어 · 요약 등 목적별 시스템 프롬프트를 원클릭으로 전환 (macOS) |
 | **이미지 생성 & 편집** | Gemini 이미지 모델을 활용한 대화형 이미지 작업 |
 | **파일 업로드 분석** | 오디오·문서 파일을 Gemini에 업로드하여 AI 분석 |
 | **Google 검색 연동** | 실시간 웹 검색 결과를 대화에 반영 |
