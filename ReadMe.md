@@ -36,13 +36,19 @@ SidKik은 멀티 AI 채팅, BLE 통신, WebRTC 음성, 내장 터미널, 메모 
 | **OpenAI GPT** | GPT-5.4, GPT-4.1, GPT-4o 등 |
 | **Anthropic Claude** | Claude 메시지 API 및 스트리밍 지원 |
 | **Local Ollama** | 로컬 Ollama 서버 연동으로 온프레미스 모델 대화 및 문서 분석 (macOS) |
+| **생각 과정 표시** | Gemini · Claude · Local Ollama의 추론(thinking) 과정을 토글로 펼쳐보기 (macOS) |
 | **프롬프트 모드** | 코드 · 일반 · 창작 · 분석 · 언어 · 요약 등 목적별 시스템 프롬프트를 원클릭으로 전환 (macOS) |
+| **터미널 UI 스타일** | 채팅 화면을 Classic(말풍선) / Terminal(콘솔) 디자인 중에서 선택 (macOS) |
 | **이미지 생성 & 편집** | Gemini 이미지 모델을 활용한 대화형 이미지 작업 |
 | **파일 업로드 분석** | 오디오·문서 파일을 Gemini에 업로드하여 AI 분석 |
+| **이미지 · PDF OCR** | Vision OCR로 이미지 및 이미지형 PDF에서 텍스트를 추출해 대화에 주입 (macOS · Local) |
+| **음성 파일 전사** | Apple Speech 온디바이스 전사로 오디오를 텍스트화 후 요약·분석 (macOS 26+ · Local) |
+| **URL · 웹페이지 분석** | 주소만 넣으면 페이지 본문을 가져와 정리·요약 (macOS · Local) |
 | **Google 검색 연동** | 실시간 웹 검색 결과를 대화에 반영 |
 | **토큰 & 비용 추적** | 모델별 API 사용량과 비용(USD/KRW)을 실시간 표시 |
 | **마크다운 렌더링** | 코드 블록, 표, LaTeX 수식 등 풍부한 렌더링 |
 | **채팅 내 검색** | `Cmd + F`로 대화 내용 빠르게 검색 |
+| **키보드 단축키** | `Cmd + Enter`로 요청 전송, `Cmd + .`로 응답 생성 중지 (macOS) |
 
 ### Apple Intelligence
 
@@ -82,7 +88,7 @@ SidKik은 멀티 AI 채팅, BLE 통신, WebRTC 음성, 내장 터미널, 메모 
 - **메모** — SwiftData 기반 메모 관리
 - **대화 히스토리** — SwiftData + iCloud 자동 동기화
 - **음악 플레이어** — 집중용 배경음악 (비트, 칠드, 파도, 빗소리, 귀뚜라미)
-- **내장 웹 브라우저** — 앱 내에서 바로 웹 서핑
+- **내장 웹 브라우저** — 앱 내에서 바로 웹 서핑, 현재 페이지를 Local AI로 즉시 분석 (macOS)
 - **캘린더** — 캘린더 및 리마인더 연동 (macOS)
 - **날씨** — 날씨 정보 조회 (macOS)
 - **문서 스캐너** — 카메라 기반 문서 스캔 (iOS)
@@ -102,6 +108,7 @@ SidKik은 멀티 AI 채팅, BLE 통신, WebRTC 음성, 내장 터미널, 메모 
 | **마크다운** | MarkdownUI |
 | **통신** | CoreBluetooth · WebRTC · CoreNFC |
 | **ML** | CoreML |
+| **OCR · 음성** | Vision (텍스트 인식) · Speech (온디바이스 전사) |
 | **애니메이션** | Lottie |
 | **위젯** | WidgetKit |
 | **지도** | MapKit · CoreLocation |
@@ -124,12 +131,12 @@ SidKik/
 │   ├── ViewModel/                      #   공유 ViewModel
 │   ├── DataModel/                      #   데이터 모델 (History, Memo, BT 등)
 │   ├── Model/                          #   채팅 메시지 페이로드 모델
-│   ├── SubView/                        #   재사용 UI 컴포넌트
-│   └── Util/                           #   확장 · 웹뷰 · 유틸리티
+│   ├── SubView/                        #   재사용 UI 컴포넌트 · OCR 유틸
+│   └── Util/                           #   확장 · 웹뷰 · 음성 전사 · 유틸리티
 │
 ├── SidKik_Mac/                         # macOS 앱
 │   ├── View/
-│   │   ├── AIChatView/                 #   멀티 패널 AI 채팅 (Gemini·GPT·Claude·Ollama)
+│   │   ├── AIChatView/                 #   멀티 패널 AI 채팅 (Gemini·GPT·Claude·Ollama) · Classic/Terminal 스타일
 │   │   ├── BluetoothView/              #   BLE 스캔 & 광고
 │   │   ├── OtherView/                  #   메모 · JSON 변환 · 캘린더 · 날씨 · 설정
 │   │   ├── WebView/                    #   내장 웹 브라우저
