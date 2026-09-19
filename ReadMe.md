@@ -53,10 +53,12 @@ SidKik은 멀티 AI 채팅, BLE 통신, WebRTC 음성, 내장 터미널, 메모 
 ### Apple Intelligence
 
 - **FoundationModels** 프레임워크 기반 **온디바이스 AI** 처리 (macOS · iOS)
-- **Tool Calling** — 캘린더 일정 조회, 미리알림 조회, 앱 실행, 화면 이동 (macOS)
+- **Tool Calling** — 캘린더 일정 조회, 미리알림 조회, 앱 실행, 화면 이동, 근처 버스 정류장 검색, 날씨 조회, **iPhone 푸시 전송** (macOS)
 - **연락처 검색** — 이름, 전화번호, 이메일로 연락처 검색 (macOS)
 - **날씨 조회** — Intelligence를 통한 날씨 정보 조회 (macOS)
 - **AI 유머 생성** — 온디바이스 모델 기반 유머 콘텐츠 생성 (iOS)
+
+> 예) "내 아이폰으로 회의 15분 전이라고 알림 보내줘" → 온디바이스 모델이 푸시 도구를 호출해 iPhone에 알림을 띄웁니다.
 
 ### 상태 표시줄 (Menu Bar)
 
@@ -74,6 +76,7 @@ SidKik은 멀티 AI 채팅, BLE 통신, WebRTC 음성, 내장 터미널, 메모 
 - **BLE (Bluetooth Low Energy)** — 스캔 / 광고 모드, 서비스·특성 읽기·쓰기
 - **WebRTC** — 실시간 음성 통신 (영어 회화 코칭 등)
 - **NFC** — NFC 태그 읽기 (iOS)
+- **푸시 메시지 (Mac → iPhone)** — macOS에서 작성한 메시지를 내 iPhone에 알림으로 전송. 공유 iCloud 컨테이너의 CloudKit 구독을 알림 채널로 사용하므로 **별도 푸시 서버나 APNs 인증키(.p8)가 필요 없습니다.** 계정·구독·전송 상태를 확인하는 진단 패널 내장
 
 ### 생활 정보
 
@@ -107,6 +110,7 @@ SidKik은 멀티 AI 채팅, BLE 통신, WebRTC 음성, 내장 터미널, 메모 
 | **네트워크** | URLSession 기반 커스텀 네트워크 모듈 |
 | **마크다운** | MarkdownUI |
 | **통신** | CoreBluetooth · WebRTC · CoreNFC |
+| **푸시** | CloudKit CKQuerySubscription · APNs · UserNotifications |
 | **ML** | CoreML |
 | **OCR · 음성** | Vision (텍스트 인식) · Speech (온디바이스 전사) |
 | **애니메이션** | Lottie |
@@ -132,13 +136,13 @@ SidKik/
 │   ├── DataModel/                      #   데이터 모델 (History, Memo, BT 등)
 │   ├── Model/                          #   채팅 메시지 페이로드 모델
 │   ├── SubView/                        #   재사용 UI 컴포넌트 · OCR 유틸
-│   └── Util/                           #   확장 · 웹뷰 · 음성 전사 · 유틸리티
+│   └── Util/                           #   확장 · 웹뷰 · 음성 전사 · 푸시 메시지 서비스 · 유틸리티
 │
 ├── SidKik_Mac/                         # macOS 앱
 │   ├── View/
 │   │   ├── AIChatView/                 #   멀티 패널 AI 채팅 (Gemini·GPT·Claude·Ollama) · Classic/Terminal 스타일
 │   │   ├── BluetoothView/              #   BLE 스캔 & 광고
-│   │   ├── OtherView/                  #   메모 · JSON 변환 · 캘린더 · 날씨 · 설정
+│   │   ├── OtherView/                  #   메모 · JSON 변환 · 캘린더 · 날씨 · 푸시 보내기 · 설정
 │   │   ├── WebView/                    #   내장 웹 브라우저
 │   │   ├── WebRTCView/                 #   WebRTC 음성 통신
 │   │   ├── TerminalView/              #   내장 터미널
@@ -149,7 +153,7 @@ SidKik/
 │   ├── View/                           #   채팅 · BLE · NFC · QR · 문서스캔 · 로또
 │   ├── ViewModel/                      #   iOS 전용 ViewModel
 │   ├── Calendar/                       #   캘린더 뷰
-│   └── Util/                           #   위치 · 모션 · NFC · 카메라
+│   └── Util/                           #   위치 · 모션 · NFC · 카메라 · 푸시 수신
 │
 ├── SidkikWidget/                       # iOS 위젯 (버스 도착정보)
 │   ├── SidkikWidget.swift              #   TimelineProvider · Widget UI
@@ -194,11 +198,14 @@ SidKik/
 | URL | 설명 |
 |-----|------|
 | `sidkik://chat?prompt=Hello` | 채팅 화면 (프롬프트 전달) |
-| `sidkik://json?mode=swift` | JSON 변환 (Swift 모드) |
-| `sidkik://json?mode=kotlin` | JSON 변환 (Kotlin 모드) |
-| `sidkik://ble?mode=advertise` | BLE 광고 모드 |
-| `sidkik://memo` | 메모 화면 |
-| `sidkik://intelligence` | Apple Intelligence |
+| `sidkik://api` | API URL 관리 |
+| `sidkik://ble?mode=advertise` | BLE (광고 모드) |
+| `sidkik://memo` | 메모 |
+| `sidkik://webview` | 내장 웹 브라우저 |
+| `sidkik://rtc` | WebRTC 음성 |
+| `sidkik://music` | 음악 플레이어 |
+| `sidkik://info` | 생활 정보 (버스 · 약국 · 날씨 · 지하철) |
+| `sidkik://push` | iPhone 푸시 보내기 |
 
 ---
 
